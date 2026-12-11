@@ -1,0 +1,194 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:PTAPaste.ViewModels"
+             xmlns:u="https://irihi.tech/ursa"
+             xmlns:ae="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="PTAPaste.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+    <Panel>
+        <!-- 主体 -->
+        <DockPanel>
+            <!-- 下方按钮栏 -->
+            <Grid Background="#F7F9FC" DockPanel.Dock="Bottom" ColumnDefinitions="Auto, *, Auto">
+				<StackPanel Orientation="Horizontal" Height="90" Margin="10" VerticalAlignment="Center" HorizontalAlignment="Stretch" Spacing="12">
+                <!-- 公用资源 -->
+                <StackPanel.Resources>
+                    <!-- 步骤外框 -->
+                    <Style x:Key="StepContainerStyle" Selector="Border.StepContainer">
+                        <Setter Property="CornerRadius" Value="8"/>
+                        <Setter Property="Padding" Value="10 8"/>
+                        <Setter Property="Background" Value="#FFFFFF"/>
+                        <Setter Property="BorderBrush" Value="#D0D7E2"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                        <Setter Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect BlurRadius="6" Opacity="0.2" />
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    <!-- 编号圆 -->
+                    <Style x:Key="StepNumberStyle" Selector="Border.StepNumber">
+                        <Setter Property="Width" Value="28"/>
+                        <Setter Property="Height" Value="28"/>
+                        <Setter Property="CornerRadius" Value="14"/>
+                        <Setter Property="Background" Value="#4B74FF"/>
+                        <Setter Property="Margin" Value="0 0 8 0"/>
+                    </Style>
+                    <!-- 箭头文本 -->
+                    <Style x:Key="ArrowStyle" Selector="TextBlock.Arrow">
+                        <Setter Property="FontSize" Value="28"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                        <Setter Property="Foreground" Value="#7A8899"/>
+                    </Style>
+                    <!-- 步骤按钮内容文本 -->
+                    <Style x:Key="StepTextStyle" Selector="TextBlock.StepText">
+                        <Setter Property="FontSize" Value="18"/>
+                        <Setter Property="Foreground" Value="#2A3240"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                    </Style>
+                </StackPanel.Resources>
+
+                <!-- 步骤1 -->
+                <Border Classes="StepContainer">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Classes="StepNumber">
+                            <TextBlock Text="1" Foreground="#66ccff" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Button Name="ButtonStartDebugChrome" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="ButtonStartDebugChrome_OnClick">
+                            <StackPanel>
+                                <TextBlock Text="启动Chrome" Classes="StepText" FontWeight="Bold"/>
+                                <TextBlock Text="(启动带调试的谷歌浏览器)" FontSize="12" Foreground="#5A6675"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="→" Classes="Arrow" VerticalAlignment="Center"/>
+
+                <!-- 步骤2 -->
+                <Border Classes="StepContainer">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Classes="StepNumber">
+                            <TextBlock Text="2" Foreground="#66ccff" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Button Name="ButtonConnectChrome" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="ButtonConnectChrome_OnClick">
+                            <StackPanel>
+                                <TextBlock Text="连接" Classes="StepText" FontWeight="Bold"/>
+                                <TextBlock Text="(连接到调试浏览器)" FontSize="12" Foreground="#5A6675"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="→" Classes="Arrow" VerticalAlignment="Center"/>
+
+                <!-- 步骤3 -->
+                <Border Classes="StepContainer">
+                    <StackPanel Orientation="Vertical">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Classes="StepNumber">
+                            <TextBlock Text="3" Foreground="#66ccff" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Button Name="ButtonInput" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="ButtonInput_OnClick">
+                            <StackPanel>
+                                <TextBlock Text="输入" Classes="StepText" FontWeight="Bold"/>
+                                <TextBlock Text="(代码框)" FontSize="12" Foreground="#5A6675"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Border Classes="StepNumber">
+                        <TextBlock Text="3" Foreground="#66ccff" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Button Name="ButtonInputFromFile" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="ButtonInputFromFile_OnClick">
+                        <StackPanel>
+                            <TextBlock Text="输入" Classes="StepText" FontWeight="Bold"/>
+                            <TextBlock Text="(文件)" FontSize="12" Foreground="#5A6675"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                        </StackPanel>
+                </Border>
+
+            </StackPanel>
+                <!-- 作者信息 -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,30,0">
+                    <TextBlock Text="By " Foreground="#5A6675" VerticalAlignment="Center"/>
+                    <TextBlock>
+                        github.com/vocoder712
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+
+
+            <!-- 代码编辑区 -->
+            <Grid Margin="16" RowDefinitions="Auto,*,Auto">
+              <!-- 顶部工具栏 -->
+                <Border Background="#F7F9FC" CornerRadius="8" Padding="10" BorderBrush="#D0D7E2" BorderThickness="1">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="代码编辑区" FontWeight="Bold" Foreground="#2A3240" VerticalAlignment="Center"/>
+            
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Text="语言" VerticalAlignment="Center" Foreground="#5A6675"/>
+                        <ComboBox x:Name="LangCombo" Width="140" SelectedIndex="0">
+                            <ComboBoxItem Content="C#" IsSelected="True"/>
+                            <ComboBoxItem Content="JavaScript"/>
+                            <ComboBoxItem Content="JSON"/>
+                            <ComboBoxItem Content="HTML"/>
+                            <ComboBoxItem Content="XML"/>
+                        </ComboBox>
+                    </StackPanel>
+            
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Text="字体" VerticalAlignment="Center" Foreground="#5A6675"/>
+                        <ComboBox x:Name="FontSizeCombo" Width="80" SelectedIndex="1">
+                            <ComboBoxItem Content="12"/>
+                            <ComboBoxItem Content="14" IsSelected="True"/>
+                            <ComboBoxItem Content="16"/>
+                            <ComboBoxItem Content="18"/>
+                            <ComboBoxItem Content="20"/>
+                        </ComboBox>
+                    </StackPanel>
+            
+                  <CheckBox x:Name="WrapToggle" Content="自动换行" IsChecked="True" VerticalAlignment="Center"/>
+                  <ToggleSwitch x:Name="ThemeToggle" Content="暗色主题" VerticalAlignment="Center"/>
+                </StackPanel>
+                </Border>
+              
+                <!-- 编辑器 -->
+                <Border Grid.Row="1" CornerRadius="10" Background="#FFFFFF" BorderBrush="#D0D7E2" BorderThickness="1" Padding="5" Margin="0,10,0,10">
+                    <ae:TextEditor x:Name="Editor"
+                                   ShowLineNumbers="True"
+                                   WordWrap="True"
+                                   HorizontalScrollBarVisibility="Auto"
+                                   VerticalScrollBarVisibility="Auto"
+                                   FontFamily="Cascadia Code, Consolas, monospace"
+                                   FontSize="14"
+                                   IsEnabled="True"
+                                   Padding="8"/>
+                </Border>
+              
+                <!-- 底部状态栏 -->
+                <Border Grid.Row="2" Background="#F7F9FC" CornerRadius="8" Padding="6,4" BorderBrush="#D0D7E2" BorderThickness="1">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="StatusText" Foreground="#5A6675" />
+                        <TextBlock Grid.Column="1" Text="Tab=4  UTF-8" Foreground="#A0A8B0"/>
+                    </Grid>
+                </Border>
+            </Grid>
+            
+        </DockPanel>
+        <u:OverlayDialogHost HostId="main"></u:OverlayDialogHost>
+
+    </Panel>
+
+</UserControl>
